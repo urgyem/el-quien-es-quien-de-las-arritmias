@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El quién es quién de las arritmias</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Barra de menú superior -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <button id="reiniciar-btn">↺ Reiniciar</button>
+            <button id="instrucciones-btn">? Instrucciones</button>
+        </div>
+        <button id="btn-accesibilidad" aria-label="Cambiar modo de visualización">♿ Modo lectura fácil</button>
+    </div>
+
+    <h1>El quién es quién de las arritmias</h1>
+    <p class="app-subtitle">Identifica la arritmia secreta haciendo preguntas sobre sus características</p>
+
+    <div class="game-layout">
+
+        <!-- COLUMNA IZQUIERDA: tarjetas -->
+        <div class="left-panel">
+            <button id="adivinar-btn">¡Ya lo tengo!</button>
+            <div id="tablero"></div>
+        </div>
+
+        <!-- COLUMNA DERECHA: controles -->
+        <div class="right-panel">
+            <div id="controles">
+
+                <!-- Stats -->
+                <div id="stats-panel">
+                    <div>
+                        <h3>Tiempo</h3>
+                        <span id="tiempo-display">03:00</span>
+                        <div class="timer-bar-container" role="progressbar">
+                            <div id="tiempo-barra" class="timer-bar"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Preguntas</h3>
+                        <span id="preguntas-display">0</span>
+                    </div>
+                </div>
+
+                <!-- Cuerpo en dos columnas: registro | preguntas -->
+                <div class="controles-cuerpo">
+
+                    <!-- Columna izquierda: registro -->
+                    <div class="col-registro">
+                        <div class="seccion-titulo">Registro de preguntas</div>
+                        <div id="registro-lista" class="registro-lista">
+                            <p class="registro-vacio">Las respuestas aparecerán aquí...</p>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: preguntas -->
+                    <div class="col-preguntas">
+                        <div class="seccion-titulo">Hacer una pregunta</div>
+
+                        <div id="aviso-eliminar" class="aviso-eliminar hidden">
+                            ← Elimina del tablero las fichas que no coincidan y vuelve aquí
+                        </div>
+
+                        <div id="panel-preguntas">
+
+                            <details class="pregunta-grupo">
+                                <summary>Frecuencia cardíaca</summary>
+                                <div class="botonera">
+                                    <button class="pregunta-btn" data-tipo="frecuencia" data-valor="Taquicardia">¿Es taquicardia?</button>
+                                    <button class="pregunta-btn" data-tipo="frecuencia" data-valor="Bradicardia">¿Es bradicardia?</button>
+                                    <button class="pregunta-btn" data-tipo="frecuencia" data-valor="Normal">¿Frecuencia normal?</button>
+                                </div>
+                            </details>
+
+                            <details class="pregunta-grupo">
+                                <summary>Origen del ritmo</summary>
+                                <div class="botonera">
+                                    <button class="pregunta-btn" data-tipo="origen" data-valor="Supraventricular">¿Es supraventricular?</button>
+                                    <button class="pregunta-btn" data-tipo="origen" data-valor="Ventricular">¿Es ventricular?</button>
+                                </div>
+                            </details>
+
+                            <details class="pregunta-grupo">
+                                <summary>Regularidad del ritmo</summary>
+                                <div class="botonera">
+                                    <button class="pregunta-btn" data-tipo="ritmo" data-valor="Regular">¿Es regular?</button>
+                                    <button class="pregunta-btn" data-tipo="ritmo" data-valor="Irregular">¿Es irregular?</button>
+                                </div>
+                            </details>
+
+                            <details class="pregunta-grupo">
+                                <summary>Morfología del QRS</summary>
+                                <div class="botonera">
+                                    <button class="pregunta-btn" data-tipo="qrs" data-valor="Estrecho">¿Es QRS estrecho?</button>
+                                    <button class="pregunta-btn" data-tipo="qrs" data-valor="Ancho">¿Es QRS ancho?</button>
+                                    <button class="pregunta-btn" data-tipo="qrs" data-valor="Distintos">¿Es polimórfica?</button>
+                                </div>
+                            </details>
+
+                            <details class="pregunta-grupo">
+                                <summary>Ondas P y actividad auricular</summary>
+                                <div class="botonera">
+                                    <button class="pregunta-btn" data-tipo="ondasP" data-valor="Si">¿Tiene ondas P sinusales?</button>
+                                    <button class="pregunta-btn" data-tipo="ondasP" data-valor="No">¿No tiene ondas P?</button>
+                                    <button class="pregunta-btn" data-tipo="ondasP" data-valor="OtraActividad">¿Otra actividad auricular (F/f)?</button>
+                                </div>
+                            </details>
+
+                            <details class="pregunta-grupo">
+                                <summary>Conducción AV e intervalo PR</summary>
+                                <div class="botonera">
+                                    <button class="pregunta-btn" data-tipo="pr" data-valor="Normal">¿Es PR normal?</button>
+                                    <button class="pregunta-btn" data-tipo="pr" data-valor="Corto">¿Es PR corto?</button>
+                                    <button class="pregunta-btn" data-tipo="pr" data-valor="Largo">¿Es PR largo (constante)?</button>
+                                    <button class="pregunta-btn" data-tipo="pr" data-valor="Alarga">¿El PR se alarga (Wenckebach)?</button>
+                                    <button class="pregunta-btn" data-tipo="pr" data-valor="DisociacionAV">¿Hay disociación AV?</button>
+                                    <button class="pregunta-btn" data-tipo="conduccion" data-valor="Todas">¿Todas las P conducen?</button>
+                                </div>
+                            </details>
+
+                        </div>
+                    </div>
+
+                </div><!-- fin controles-cuerpo -->
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Aplicación creada por <strong>Elena Plaza Moreno</strong> &middot; <a href="https://www.urgenciasyemergen.com" target="_blank" rel="noopener">www.urgenciasyemergen.com</a> &middot; 2026</p>
+        <p class="footer-copy">&copy; 2026 Elena Plaza Moreno &mdash; Todos los derechos reservados</p>
+    </footer>
+
+    <!-- Modal de feedback (victoria / derrota / tiempo) -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div id="modal-icono" class="modal-icono"></div>
+            <h2 id="modal-titulo"></h2>
+            <p id="modal-mensaje"></p>
+
+            <div id="modal-puntuacion" class="modal-puntuacion hidden">
+                <div class="puntos-estrellas" id="modal-estrellas"></div>
+                <div class="puntos-valor" id="modal-puntos"></div>
+                <div class="puntos-desglose" id="modal-desglose"></div>
+                <div class="puntos-etiqueta" id="modal-etiqueta"></div>
+            </div>
+
+            <div id="modal-historial" class="modal-historial hidden">
+                <p class="historial-titulo" id="modal-historial-titulo"></p>
+                <div class="historial-lista" id="modal-historial-lista"></div>
+            </div>
+
+            <button id="modal-btn-cerrar" class="modal-btn">Continuar</button>
+        </div>
+    </div>
+
+    <!-- Modal de instrucciones -->
+    <div id="modal-instrucciones" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card instrucciones-card">
+            <div class="modal-icono">🫀</div>
+            <h2>¿Cómo jugar?</h2>
+            <ol class="instrucciones-lista">
+                <li>
+                    <strong>Se te asigna una arritmia secreta.</strong>
+                    El juego la conoce, tú debes descubrirla usando las fichas del tablero.
+                </li>
+                <li>
+                    <strong>Haz una pregunta</strong> sobre sus características usando los desplegables.
+                    Obtendrás una respuesta sobre esa característica.
+                </li>
+                <li>
+                    <strong>Elimina del tablero</strong> todas las fichas que <em>no coincidan</em>
+                    con la respuesta obtenida. <strong>Este paso es obligatorio</strong> antes de hacer
+                    la siguiente pregunta.
+                </li>
+                <li>
+                    Repite hasta que <strong>solo quede una ficha activa</strong>.
+                    Entonces pulsa <strong class="btn-label">¡Ya lo tengo!</strong> para adivinar.
+                </li>
+                <li>
+                    Tienes <strong>3 minutos</strong>. La puntuación depende del
+                    <strong>tiempo restante</strong> y del <strong>número de preguntas</strong> usadas:
+                    menos preguntas y más rapidez = más puntos.
+                </li>
+            </ol>
+            <p class="instrucciones-consejo">
+                💡 <strong>Consejo:</strong> Empieza por preguntas que descarten el mayor número
+                de arritmias a la vez (frecuencia, origen).
+            </p>
+            <button class="modal-btn" id="instrucciones-cerrar">¡Entendido, a jugar!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
